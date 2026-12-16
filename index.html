@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mayara Queiroz — Fisioterapia bucomaxilofacial</title>
+<meta name="description" content="Fisioterapia bucomaxilofacial: tratamento de DTM, dor orofacial e reabilitação pós-operatória. [TROCAR: cidade]">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1c1c1c;
+    --muted: #5b5b5b;
+    --brand: #a8583b;
+    --brand-dark: #8a4530;
+    --cream: #fdf8f0;
+    --line: 1.5px solid var(--fg);
+    --pad-x: clamp(1.25rem, 5vw, 4.5rem);
+    --pad-y: clamp(4rem, 9vw, 8rem);
+    --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    --font-body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+    --ease: cubic-bezier(.23, 1, .32, 1);
+    --bar-h: 3.5rem;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar-h) + 1rem); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+  ul, ol { list-style: none; }
+  a { color: inherit; }
+  img, video { display: block; max-width: 100%; }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+
+  /* Marcador de conteúdo provisório — remova a classe ao trocar o texto */
+  .trocar {
+    background: #fff3c4;
+    outline: 1px dashed #b88a00;
+    outline-offset: 1px;
+    border-radius: 2px;
+  }
+
+  /* ---------- Tipografia ---------- */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    line-height: 0.9;
+  }
+  .eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .eyebrow b { color: var(--brand); font-weight: 500; }
+  .lead { font-size: clamp(1.125rem, 1.6vw, 1.5rem); line-height: 1.3; }
+
+  /* ---------- Botões ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.85rem 1.4rem;
+    border: var(--line);
+    background: var(--fg);
+    color: #fff;
+    font: 500 0.9375rem/1 var(--font-body);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease);
+  }
+  .btn:hover { background: var(--brand); border-color: var(--brand); }
+  .btn--ghost { background: transparent; color: var(--fg); }
+  .btn--ghost:hover { background: var(--fg); border-color: var(--fg); color: #fff; }
+  .btn .arrow { transition: transform .3s var(--ease); }
+  .btn:hover .arrow { transform: translateX(4px); }
+
+  /* ---------- Barra superior ---------- */
+  .bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    height: var(--bar-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 0 var(--pad-x);
+    background: rgba(255, 255, 255, .92);
+    backdrop-filter: blur(10px);
+    border-bottom: var(--line);
+    font-size: 0.875rem;
+  }
+  .bar__name { font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .bar__nav { display: flex; gap: 1.75rem; }
+  .bar__nav a { text-decoration: none; position: relative; padding: 0.25rem 0; }
+  .bar__nav a::after {
+    content: "";
+    position: absolute; left: 0; right: 0; bottom: 0;
+    height: 1.5px; background: var(--brand);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform .4s var(--ease);
+  }
+  .bar__nav a:hover::after, .bar__nav a[aria-current="true"]::after { transform: scaleX(1); }
+  .bar__count { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar__count b { color: var(--brand); font-weight: 500; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    min-height: calc(100svh - var(--bar-h));
+    display: grid;
+    grid-template-rows: 1fr auto;
+    padding: clamp(2rem, 5vh, 4rem) var(--pad-x) clamp(1.5rem, 4vh, 3rem);
+    overflow: hidden;
+    border-bottom: var(--line);
+  }
+  .hero__video {
+    position: absolute;
+    top: 50%;
+    right: -6vw;
+    width: min(74vw, 1250px);
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    transform: translateY(-62%);
+    /* dissolve as bordas do vídeo no branco da página */
+    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 52%, transparent 100%);
+            mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 52%, transparent 100%);
+    pointer-events: none;
+  }
+  .hero__intro {
+    position: relative;
+    z-index: 1;
+    max-width: 23rem;
+    display: grid;
+    align-content: start;
+    gap: 1.5rem;
+  }
+  .hero__intro .lead { text-wrap: pretty; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .hero__title {
+    position: relative;
+    z-index: 1;
+    font-size: clamp(2.6rem, 9.6vw, 10.5rem);
+    margin-top: 2rem;
+  }
+  .hero__title span { display: block; }
+  .hero__title em { font-style: normal; color: var(--brand); }
+
+  /* ---------- Seções ---------- */
+  .section { padding: var(--pad-y) var(--pad-x); border-bottom: var(--line); }
+  .section__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 2rem;
+    align-items: end;
+    margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  }
+  .section__title { font-size: clamp(2.5rem, 7vw, 6.5rem); color: var(--brand); }
+  .section__head p { max-width: 34rem; }
+
+  /* ---------- 01 Tratamentos ---------- */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: var(--line);
+    border-left: var(--line);
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-height: 17rem;
+    padding: 1.5rem;
+    border-right: var(--line);
+    border-bottom: var(--line);
+    transition: background .5s var(--ease), color .5s var(--ease);
+  }
+  .card:hover { background: var(--fg); color: #fff; }
+  .card__num { display: flex; align-items: center; gap: 0.6rem; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+  .card__num::before { content: ""; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: currentColor; }
+  .card__title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--brand);
+    transition: color .5s var(--ease);
+  }
+  .card:hover .card__title { color: #e9b9a6; }
+  .card p { margin-top: auto; font-size: 0.9375rem; line-height: 1.4; }
+
+  /* ---------- Faixa de sinais (rolagem contínua) ---------- */
+  .ticker { overflow: hidden; border-bottom: var(--line); padding: 1.1rem 0; }
+  .ticker__track { display: flex; width: max-content; animation: ticker 48s linear infinite; }
+  .ticker:hover .ticker__track { animation-play-state: paused; }
+  .ticker__group { display: flex; flex: none; }
+  .ticker__group span {
+    display: inline-flex;
+    align-items: center;
+    gap: 2.5rem;
+    padding-right: 2.5rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2.75rem);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .ticker__group span::after { content: ""; width: 0.55em; height: 0.55em; border-radius: 50%; background: var(--brand); }
+  @keyframes ticker { to { transform: translateX(-50%); } }
+
+  /* ---------- 02 Técnicas ---------- */
+  .techs { border-top: var(--line); }
+  .tech {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 5fr) minmax(0, 6fr);
+    gap: 1.5rem;
+    align-items: baseline;
+    padding: 1.4rem 0;
+    border-bottom: var(--line);
+    transition: padding .5s var(--ease);
+  }
+  .tech:hover { padding-left: 1rem; }
+  .tech__num { font-size: 0.875rem; font-variant-numeric: tabular-nums; color: var(--brand); }
+  .tech__name {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.5rem, 3.2vw, 2.75rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .tech__name small {
+    display: inline-block;
+    margin-left: 0.6rem;
+    font: 500 0.6875rem/1 var(--font-body);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    vertical-align: middle;
+    padding: 0.3rem 0.5rem;
+  }
+  .tech p { color: var(--muted); max-width: 34rem; }
+  .tech--destaque .tech__name { color: var(--brand); }
+
+  /* ---------- Faixa para quem encaminha ---------- */
+  .band {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2rem clamp(2rem, 5vw, 5rem);
+    align-items: end;
+    padding: clamp(3rem, 6vw, 5rem) var(--pad-x);
+    background: var(--brand);
+    color: #fff;
+    border-bottom: var(--line);
+  }
+  .band h2 { font-size: clamp(2rem, 5vw, 4.5rem); }
+  .band__text { display: grid; gap: 1.5rem; justify-items: start; }
+  .band .btn { background: #fff; color: var(--fg); border-color: #fff; }
+  .band .btn:hover { background: var(--fg); border-color: var(--fg); color: #fff; }
+
+  /* ---------- Botão flutuante de WhatsApp ---------- */
+  .zap {
+    position: fixed;
+    right: clamp(1rem, 2.5vw, 2rem);
+    bottom: clamp(1rem, 2.5vw, 2rem);
+    z-index: 30;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.9rem 1.2rem;
+    border-radius: 999px;
+    background: var(--brand);
+    color: #fff;
+    font: 500 0.875rem/1 var(--font-body);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 0 8px 30px rgba(28, 28, 28, .22);
+    transition: transform .4s var(--ease), background .3s var(--ease);
+  }
+  .zap:hover { transform: translateY(-3px); background: var(--brand-dark); }
+  .zap svg { width: 1.15rem; height: 1.15rem; fill: currentColor; }
+
+  /* ---------- 03 Atendimento ---------- */
+  .section--cream { background: var(--cream); }
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; counter-reset: step; }
+  .step {
+    counter-increment: step;
+    padding: 1.5rem 1.5rem 0.5rem 0;
+    border-top: var(--line);
+  }
+  .step + .step { padding-left: 1.5rem; border-left: var(--line); }
+  .step::before {
+    content: "0" counter(step);
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    color: var(--brand);
+    margin-bottom: 1.5rem;
+  }
+  .step h3 { font: 500 1.125rem/1.2 var(--font-body); text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 0.6rem; }
+  .step p { font-size: 0.9375rem; color: var(--muted); }
+
+  /* ---------- 03 Sobre ---------- */
+  .about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+  .about__photo {
+    aspect-ratio: 4 / 5;
+    display: grid;
+    place-items: center;
+    border: var(--line);
+    background:
+      repeating-linear-gradient(135deg, transparent 0 14px, rgba(28, 28, 28, .06) 14px 15px),
+      var(--cream);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.875rem;
+  }
+  .about__photo img { width: 100%; height: 100%; object-fit: cover; }
+  .about__text { display: grid; gap: 1.5rem; }
+  .about__text .lead { text-indent: 28%; }
+  .facts { border-top: var(--line); margin-top: 1rem; }
+  .facts div { display: grid; grid-template-columns: 10rem 1fr; gap: 1rem; padding: 0.9rem 0; border-bottom: var(--line); }
+  .facts dt { font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--brand); padding-top: 0.15rem; }
+
+  /* ---------- 04 Depoimentos ---------- */
+  .quotes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: var(--line);
+    border-left: var(--line);
+  }
+  .quote {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    border-right: var(--line);
+    border-bottom: var(--line);
+  }
+  .quote::before {
+    content: "“";
+    font-family: var(--font-display);
+    font-size: 5rem;
+    line-height: 0.7;
+    height: 2rem;
+    color: var(--brand);
+  }
+  .quote blockquote {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .quote figcaption {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: var(--line);
+    font-size: 0.875rem;
+  }
+  .quote figcaption b { display: block; font-weight: 600; }
+  .quote figcaption span { color: var(--brand); }
+  .quote figcaption .trocar { color: var(--fg); }
+
+  /* ---------- 05 Dúvidas ---------- */
+  .faq { border-top: var(--line); max-width: 60rem; margin-left: auto; }
+  .faq details { border-bottom: var(--line); }
+  .faq summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.25rem 0;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: "+";
+    flex: none;
+    font: 400 1.75rem/1 var(--font-body);
+    color: var(--brand);
+    transition: transform .4s var(--ease);
+  }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq details p { max-width: 44rem; padding: 0 0 1.5rem; color: var(--muted); }
+
+  /* ---------- 06 Contato ---------- */
+  .contact { background: var(--fg); color: #fff; border-bottom: 0; }
+  .contact .section__title { color: #fff; }
+  .contact .section__title em { font-style: normal; color: #e9b9a6; }
+  .contact__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1.5px solid rgba(255, 255, 255, .35);
+  }
+  .contact__grid > div { padding: 1.5rem 1.5rem 1.5rem 0; }
+  .contact__grid > div + div { padding-left: 1.5rem; border-left: 1.5px solid rgba(255, 255, 255, .35); }
+  .contact__grid h3 { font: 500 0.8125rem/1 var(--font-body); text-transform: uppercase; letter-spacing: 0.06em; color: #e9b9a6; margin-bottom: 0.9rem; }
+  .contact__grid a { text-underline-offset: 3px; }
+  .contact .btn { background: #fff; color: var(--fg); border-color: #fff; margin-bottom: 3rem; }
+  .contact .btn:hover { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .contact .trocar { background: rgba(255, 243, 196, .18); outline-color: #e6c65a; }
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    margin-top: 3.5rem;
+    font-size: 0.8125rem;
+    color: rgba(255, 255, 255, .65);
+  }
+
+  /* ---------- Entrada suave ao rolar ---------- */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+  .reveal.is-in { opacity: 1; transform: none; }
+
+  /* ---------- Responsivo ---------- */
+  @media (max-width: 991px) {
+    .bar__nav { display: none; }
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .quotes { grid-template-columns: 1fr; }
+    .tech { grid-template-columns: 2.5rem minmax(0, 1fr); }
+    .tech p { grid-column: 2; }
+    .band { grid-template-columns: 1fr; align-items: start; }
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2rem; }
+    .step:nth-child(odd) { padding-left: 0; border-left: 0; }
+    .section__head { grid-template-columns: 1fr; align-items: start; }
+    .about { grid-template-columns: 1fr; }
+    .about__photo { max-width: 24rem; }
+  }
+  @media (max-width: 767px) {
+    .hero { min-height: 0; grid-template-rows: auto auto auto; }
+    .hero__video {
+      position: relative;
+      top: auto; right: auto;
+      transform: none;
+      width: calc(100% + 2 * var(--pad-x));
+      margin: -1rem calc(-1 * var(--pad-x)) 0.5rem;
+      max-width: none;
+    }
+    .hero__intro { max-width: none; }
+    .hero__title { font-size: clamp(2.4rem, 11.5vw, 5rem); }
+    .contact__grid { grid-template-columns: 1fr; }
+    .contact__grid > div + div { padding-left: 0; border-left: 0; border-top: 1.5px solid rgba(255, 255, 255, .35); }
+    .about__text .lead { text-indent: 0; }
+    .facts div { grid-template-columns: 1fr; gap: 0.25rem; }
+  }
+  @media (max-width: 479px) {
+    .cards { grid-template-columns: 1fr; }
+    .card { min-height: 0; }
+    .steps { grid-template-columns: 1fr; }
+    .step, .step + .step { padding-left: 0; border-left: 0; }
+    .bar__count { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .ticker__track { animation: none; }
+    * { transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="bar__name" href="#topo">Mayara Queiroz</a>
+  <nav class="bar__nav" aria-label="Seções">
+    <a href="#tratamentos">Tratamentos</a>
+    <a href="#tecnicas">Técnicas</a>
+    <a href="#atendimento">Atendimento</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#depoimentos">Depoimentos</a>
+    <a href="#duvidas">Dúvidas</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <span class="bar__count" aria-hidden="true"><b id="count">00</b> / 07</span>
+</header>
+
+<main id="topo">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" data-index="00">
+    <video class="hero__video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+      <source src="videos/hero-bucomaxilo-branco.mp4" type="video/mp4">
+    </video>
+
+    <div class="hero__intro">
+      <p class="eyebrow"><b>●</b>&nbsp; ATM · Face · Mandíbula</p>
+      <p class="lead">Reabilitação da articulação e dos músculos que fazem você mastigar, falar e sorrir — sem dor.</p>
+      <div class="hero__actions">
+        <a class="btn" href="#contato">Agendar avaliação <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="#tratamentos">O que eu trato</a>
+      </div>
+    </div>
+
+    <h1 class="hero__title display">
+      <span>Fisioterapia</span>
+      <span><em>bucomaxilofacial</em></span>
+    </h1>
+  </section>
+
+  <!-- ============ FAIXA DE SINAIS ============ -->
+  <!-- [TROCAR] Sinais sugeridos: revisar com a profissional. O segundo grupo é cópia do primeiro para a rolagem contínua. -->
+  <div class="ticker" aria-label="Sinais de que vale procurar avaliação">
+    <div class="ticker__track">
+      <div class="ticker__group">
+        <span>Estalos ao abrir a boca</span>
+        <span>Dor ao mastigar</span>
+        <span>Mandíbula travando</span>
+        <span>Dor de cabeça ao acordar</span>
+        <span>Rosto cansado</span>
+        <span>Zumbido ou dor no ouvido</span>
+        <span>Dentes apertados</span>
+      </div>
+      <div class="ticker__group" aria-hidden="true">
+        <span>Estalos ao abrir a boca</span>
+        <span>Dor ao mastigar</span>
+        <span>Mandíbula travando</span>
+        <span>Dor de cabeça ao acordar</span>
+        <span>Rosto cansado</span>
+        <span>Zumbido ou dor no ouvido</span>
+        <span>Dentes apertados</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 01 TRATAMENTOS ============ -->
+  <section class="section" id="tratamentos" data-index="01">
+    <div class="section__head reveal">
+      <h2 class="section__title display">O que<br>eu trato</h2>
+      <p class="lead">Dor ao abrir a boca, estalos, travamento ou rosto tenso costumam ter origem muscular e articular — e respondem bem à fisioterapia.</p>
+    </div>
+
+    <!-- [TROCAR] Lista sugerida: revisar com a profissional antes de publicar -->
+    <ul class="cards reveal">
+      <li class="card">
+        <span class="card__num">01</span>
+        <h3 class="card__title">Disfunção temporo­mandibular</h3>
+        <p>Dor, estalos e limitação ao abrir a boca. Avaliação da ATM e dos músculos da mastigação.</p>
+      </li>
+      <li class="card">
+        <span class="card__num">02</span>
+        <h3 class="card__title">Dor orofacial</h3>
+        <p>Dores na face, na cabeça e no pescoço relacionadas à tensão dos músculos mastigatórios.</p>
+      </li>
+      <li class="card">
+        <span class="card__num">03</span>
+        <h3 class="card__title">Pós-operatório</h3>
+        <p>Reabilitação após cirurgia ortognática, fraturas de face e cirurgias da ATM: edema, abertura e função.</p>
+      </li>
+      <li class="card">
+        <span class="card__num">04</span>
+        <h3 class="card__title">Bruxismo</h3>
+        <p>Alívio da sobrecarga muscular de quem aperta ou range os dentes, em conjunto com o dentista.</p>
+      </li>
+      <li class="card">
+        <span class="card__num">05</span>
+        <h3 class="card__title">Paralisia facial</h3>
+        <p>Reeducação dos movimentos da face para recuperar simetria e expressão.</p>
+      </li>
+      <li class="card">
+        <span class="card__num">06</span>
+        <h3 class="card__title">Trismo e limitação de abertura</h3>
+        <p>Ganho progressivo de abertura bucal com terapia manual e exercícios orientados.</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============ 02 TÉCNICAS ============ -->
+  <section class="section" id="tecnicas" data-index="02">
+    <div class="section__head reveal">
+      <h2 class="section__title display">Técnicas<br>e recursos</h2>
+      <p class="lead">Cada plano combina os recursos que fazem sentido para o seu caso — nem todo paciente precisa de todos.</p>
+    </div>
+
+    <!-- Agulhamento a seco foi confirmado. Os itens com a etiqueta "confirmar"
+         são sugestões: mantenha só o que a profissional realmente oferece. -->
+    <ul class="techs reveal">
+      <li class="tech tech--destaque">
+        <span class="tech__num">01</span>
+        <h3 class="tech__name">Agulhamento a seco</h3>
+        <p>Agulhas finas aplicadas em pontos-gatilho dos músculos para aliviar dor e tensão, inclusive na musculatura da mastigação e do pescoço.</p>
+      </li>
+      <li class="tech">
+        <span class="tech__num">02</span>
+        <h3 class="tech__name">Terapia manual <small class="trocar">confirmar</small></h3>
+        <p>Mobilização da ATM e liberação dos músculos da face, por dentro e por fora da boca.</p>
+      </li>
+      <li class="tech">
+        <span class="tech__num">03</span>
+        <h3 class="tech__name">Exercícios terapêuticos <small class="trocar">confirmar</small></h3>
+        <p>Treino de abertura, coordenação e controle da mandíbula, com orientações para continuar em casa.</p>
+      </li>
+      <li class="tech">
+        <span class="tech__num">04</span>
+        <h3 class="tech__name">Laserterapia <small class="trocar">confirmar</small></h3>
+        <p>Laser de baixa potência como apoio no controle da dor e na recuperação dos tecidos.</p>
+      </li>
+      <li class="tech">
+        <span class="tech__num">05</span>
+        <h3 class="tech__name">Drenagem e controle de edema <small class="trocar">confirmar</small></h3>
+        <p>Recursos para reduzir o inchaço no pós-operatório de cirurgias da face.</p>
+      </li>
+      <li class="tech">
+        <span class="tech__num">06</span>
+        <h3 class="tech__name"><span class="trocar">[TROCAR: outra técnica]</span></h3>
+        <p><span class="trocar">[TROCAR: descrição em uma frase.]</span></p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ============ 03 ATENDIMENTO ============ -->
+  <section class="section section--cream" id="atendimento" data-index="03">
+    <div class="section__head reveal">
+      <h2 class="section__title display">Como<br>funciona</h2>
+      <p class="lead">Um caminho claro, do primeiro contato à alta.</p>
+    </div>
+
+    <ol class="steps reveal">
+      <li class="step">
+        <h3>Avaliação</h3>
+        <p>Conversa sobre a queixa e exame da ATM, da musculatura da face e da postura do pescoço.</p>
+      </li>
+      <li class="step">
+        <h3>Plano</h3>
+        <p>Objetivos definidos junto com você e, quando houver, alinhados com seu dentista ou cirurgião.</p>
+      </li>
+      <li class="step">
+        <h3>Sessões</h3>
+        <p>Terapia manual, exercícios e recursos para dor, sempre explicados passo a passo.</p>
+      </li>
+      <li class="step">
+        <h3>Autocuidado</h3>
+        <p>Exercícios e orientações para casa, para manter o resultado depois da alta.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============ FAIXA PARA QUEM ENCAMINHA ============ -->
+  <section class="band" aria-labelledby="encaminhar">
+    <h2 class="display reveal" id="encaminhar">Para dentistas<br>e cirurgiões</h2>
+    <div class="band__text reveal">
+      <p class="lead">Atendo pacientes encaminhados em pré e pós-operatório, DTM e dor orofacial, com retorno sobre a evolução de cada caso.</p>
+      <a class="btn" href="#contato">Encaminhar paciente <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <!-- ============ 04 SOBRE ============ -->
+  <section class="section" id="sobre" data-index="04">
+    <div class="section__head reveal">
+      <h2 class="section__title display">Sobre</h2>
+      <p></p>
+    </div>
+
+    <div class="about reveal">
+      <figure class="about__photo">
+        <!-- Substitua este bloco por: <img src="fotos/retrato.jpg" alt="Retrato de Mayara Queiroz"> -->
+        <span class="trocar">[TROCAR: foto de retrato, proporção 4:5]</span>
+      </figure>
+
+      <div class="about__text">
+        <p class="lead"><span class="trocar">[TROCAR: parágrafo de apresentação — quem é, há quanto tempo atua e por que escolheu a área bucomaxilofacial.]</span></p>
+        <p><span class="trocar">[TROCAR: segundo parágrafo — como é o jeito de atender e com quais profissionais trabalha em conjunto.]</span></p>
+
+        <dl class="facts">
+          <div><dt>Registro</dt><dd><span class="trocar">[TROCAR: CREFITO-0 / 000000-F]</span></dd></div>
+          <div><dt>Formação</dt><dd><span class="trocar">[TROCAR: graduação, instituição, ano]</span></dd></div>
+          <div><dt>Especialização</dt><dd><span class="trocar">[TROCAR: cursos e pós-graduações na área]</span></dd></div>
+          <div><dt>Atende em</dt><dd><span class="trocar">[TROCAR: cidade / bairro / clínica]</span></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 DEPOIMENTOS ============ -->
+  <section class="section section--cream" id="depoimentos" data-index="05">
+    <div class="section__head reveal">
+      <h2 class="section__title display">Quem<br>já passou</h2>
+      <p class="lead">Relatos de pacientes sobre o tratamento.</p>
+    </div>
+
+    <!-- [TROCAR] Use apenas depoimentos reais, com autorização do paciente.
+         Para adicionar mais um, copie um bloco <figure class="quote"> inteiro. -->
+    <div class="quotes reveal">
+      <figure class="quote">
+        <blockquote><span class="trocar">[TROCAR: depoimento real do paciente, de duas a quatro frases.]</span></blockquote>
+        <figcaption>
+          <b><span class="trocar">[TROCAR: nome ou iniciais]</span></b>
+          <span><span class="trocar">[TROCAR: o que tratou — ex.: DTM]</span></span>
+        </figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote><span class="trocar">[TROCAR: depoimento real do paciente, de duas a quatro frases.]</span></blockquote>
+        <figcaption>
+          <b><span class="trocar">[TROCAR: nome ou iniciais]</span></b>
+          <span><span class="trocar">[TROCAR: o que tratou — ex.: pós-operatório]</span></span>
+        </figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote><span class="trocar">[TROCAR: depoimento real do paciente, de duas a quatro frases.]</span></blockquote>
+        <figcaption>
+          <b><span class="trocar">[TROCAR: nome ou iniciais]</span></b>
+          <span><span class="trocar">[TROCAR: o que tratou — ex.: bruxismo]</span></span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ 05 DÚVIDAS ============ -->
+  <section class="section" id="duvidas" data-index="06">
+    <div class="section__head reveal">
+      <h2 class="section__title display">Dúvidas</h2>
+      <p class="lead">O que mais perguntam antes da primeira consulta.</p>
+    </div>
+
+    <!-- [TROCAR] Respostas sugeridas: revisar com a profissional -->
+    <div class="faq reveal">
+      <details>
+        <summary>Preciso de encaminhamento do dentista ou do médico?</summary>
+        <p><span class="trocar">[TROCAR: resposta — ex.: não é obrigatório, mas se você já tem exames ou indicação, traga na avaliação.]</span></p>
+      </details>
+      <details>
+        <summary>Quantas sessões costumam ser necessárias?</summary>
+        <p><span class="trocar">[TROCAR: resposta — depende do caso; a estimativa é dada após a avaliação.]</span></p>
+      </details>
+      <details>
+        <summary>O tratamento dói?</summary>
+        <p><span class="trocar">[TROCAR: resposta sobre conforto durante as técnicas.]</span></p>
+      </details>
+      <details>
+        <summary>Atende por convênio?</summary>
+        <p><span class="trocar">[TROCAR: convênios aceitos, reembolso ou atendimento particular.]</span></p>
+      </details>
+      <details>
+        <summary>Quando começar depois de uma cirurgia ortognática?</summary>
+        <p><span class="trocar">[TROCAR: resposta — conforme liberação do cirurgião.]</span></p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ 06 CONTATO ============ -->
+  <section class="section contact" id="contato" data-index="07">
+    <div class="section__head reveal">
+      <h2 class="section__title display">Vamos<br><em>conversar?</em></h2>
+      <p class="lead">Conte o que você está sentindo e agende sua avaliação.</p>
+    </div>
+
+    <!-- [TROCAR] Coloque o número com DDI e DDD no link: https://wa.me/55DDDNUMERO -->
+    <a class="btn reveal" href="https://wa.me/5500000000000" target="_blank" rel="noopener">Agendar pelo WhatsApp <span class="arrow" aria-hidden="true">→</span></a>
+
+    <div class="contact__grid reveal">
+      <div>
+        <h3>Contato</h3>
+        <p><span class="trocar">[TROCAR: (00) 00000-0000]</span><br><span class="trocar">[TROCAR: e-mail]</span></p>
+      </div>
+      <div>
+        <h3>Endereço</h3>
+        <p><span class="trocar">[TROCAR: rua, número, sala — bairro, cidade/UF]</span></p>
+      </div>
+      <div>
+        <h3>Horários</h3>
+        <p><span class="trocar">[TROCAR: dias e horários de atendimento]</span></p>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span>© <span id="ano">2026</span> Mayara Queiroz · Fisioterapeuta · <span class="trocar">[TROCAR: CREFITO]</span></span>
+      <span><span class="trocar">[TROCAR: Instagram]</span></span>
+    </footer>
+  </section>
+
+</main>
+
+<!-- [TROCAR] Mesmo número do botão da seção de contato -->
+<a class="zap" href="https://wa.me/5500000000000" target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/></svg>
+  WhatsApp
+</a>
+
+<script>
+  // Ano do rodapé
+  document.getElementById('ano').textContent = new Date().getFullYear();
+
+  // Respeita quem prefere menos movimento: o vídeo fica parado no último quadro útil
+  const video = document.querySelector('.hero__video');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    video.removeAttribute('autoplay');
+    video.pause();
+    video.addEventListener('loadedmetadata', () => { video.currentTime = 5; }, { once: true });
+  }
+
+  // Entrada suave dos blocos
+  const reveal = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); reveal.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el) => reveal.observe(el));
+
+  // Contador "01 / 05" e link ativo no menu
+  const count = document.getElementById('count');
+  const links = document.querySelectorAll('.bar__nav a');
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      count.textContent = e.target.dataset.index;
+      links.forEach((a) => a.setAttribute('aria-current', a.getAttribute('href') === '#' + e.target.id ? 'true' : 'false'));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('[data-index]').forEach((s) => spy.observe(s));
+</script>
+</body>
+</html>

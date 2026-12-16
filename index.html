@@ -163,7 +163,7 @@
   .section { padding: var(--pad-y) var(--pad-x); border-bottom: var(--line); }
   .section__head {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: 2rem;
     align-items: end;
     margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
@@ -425,6 +425,7 @@
     justify-content: space-between;
     gap: 0.75rem 2rem;
     margin-top: 3.5rem;
+    padding-bottom: 3.5rem; /* espaço para o botão flutuante não cobrir o rodapé */
     font-size: 0.8125rem;
     color: rgba(255, 255, 255, .65);
   }
@@ -785,6 +786,7 @@
     <footer class="footer">
       <span>© <span id="ano">2026</span> Mayara Queiroz · Fisioterapeuta · <span class="trocar">[TROCAR: CREFITO]</span></span>
       <span><span class="trocar">[TROCAR: Instagram]</span></span>
+      <span>Feito por Gustavo Santos</span>
     </footer>
   </section>
 

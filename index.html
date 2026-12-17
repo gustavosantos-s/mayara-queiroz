@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mayara Queiroz — Fisioterapia bucomaxilofacial</title>
-<meta name="description" content="Fisioterapia bucomaxilofacial: tratamento de DTM, dor orofacial e reabilitação pós-operatória. [TROCAR: cidade]">
+<meta name="description" content="Fisioterapia bucomaxilofacial: tratamento de DTM, dor orofacial e reabilitação pós-operatória. Atendimento particular em Curitiba – PR.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -329,7 +329,9 @@
     padding: 1.5rem;
     font-size: 0.875rem;
   }
-  .about__photo img { width: 100%; height: 100%; object-fit: cover; }
+  .about__photo--img { padding: 0; background: none; overflow: hidden; }
+  .about__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; }
+  .facts__list { display: grid; gap: 0.5rem; }
   .about__text { display: grid; gap: 1.5rem; }
   .about__text .lead { text-indent: 28%; }
   .facts { border-top: var(--line); margin-top: 1rem; }
@@ -489,11 +491,10 @@
     <a href="#tecnicas">Técnicas</a>
     <a href="#atendimento">Atendimento</a>
     <a href="#sobre">Sobre</a>
-    <a href="#depoimentos">Depoimentos</a>
     <a href="#duvidas">Dúvidas</a>
     <a href="#contato">Contato</a>
   </nav>
-  <span class="bar__count" aria-hidden="true"><b id="count">00</b> / 07</span>
+  <span class="bar__count" aria-hidden="true"><b id="count">00</b> / 06</span>
 </header>
 
 <main id="topo">
@@ -592,9 +593,6 @@
       <h2 class="section__title display">Técnicas<br>e recursos</h2>
       <p class="lead">Cada plano combina os recursos que fazem sentido para o seu caso — nem todo paciente precisa de todos.</p>
     </div>
-
-    <!-- Agulhamento a seco foi confirmado. Os itens com a etiqueta "confirmar"
-         são sugestões: mantenha só o que a profissional realmente oferece. -->
     <ul class="techs reveal">
       <li class="tech tech--destaque">
         <span class="tech__num">01</span>
@@ -603,28 +601,23 @@
       </li>
       <li class="tech">
         <span class="tech__num">02</span>
-        <h3 class="tech__name">Terapia manual <small class="trocar">confirmar</small></h3>
-        <p>Mobilização da ATM e liberação dos músculos da face, por dentro e por fora da boca.</p>
+        <h3 class="tech__name">Terapia manual</h3>
+        <p>Mobilização da ATM e liberação miofascial dos músculos da face, por dentro e por fora da boca.</p>
       </li>
       <li class="tech">
         <span class="tech__num">03</span>
-        <h3 class="tech__name">Exercícios terapêuticos <small class="trocar">confirmar</small></h3>
+        <h3 class="tech__name">Exercícios terapêuticos</h3>
         <p>Treino de abertura, coordenação e controle da mandíbula, com orientações para continuar em casa.</p>
       </li>
       <li class="tech">
         <span class="tech__num">04</span>
-        <h3 class="tech__name">Laserterapia <small class="trocar">confirmar</small></h3>
+        <h3 class="tech__name">Laserterapia</h3>
         <p>Laser de baixa potência como apoio no controle da dor e na recuperação dos tecidos.</p>
       </li>
       <li class="tech">
         <span class="tech__num">05</span>
-        <h3 class="tech__name">Drenagem e controle de edema <small class="trocar">confirmar</small></h3>
+        <h3 class="tech__name">Controle de edema</h3>
         <p>Recursos para reduzir o inchaço no pós-operatório de cirurgias da face.</p>
-      </li>
-      <li class="tech">
-        <span class="tech__num">06</span>
-        <h3 class="tech__name"><span class="trocar">[TROCAR: outra técnica]</span></h3>
-        <p><span class="trocar">[TROCAR: descrição em uma frase.]</span></p>
       </li>
     </ul>
   </section>
@@ -673,27 +666,37 @@
     </div>
 
     <div class="about reveal">
-      <figure class="about__photo">
-        <!-- Substitua este bloco por: <img src="fotos/retrato.jpg" alt="Retrato de Mayara Queiroz"> -->
-        <span class="trocar">[TROCAR: foto de retrato, proporção 4:5]</span>
+      <figure class="about__photo about__photo--img">
+        <img src="fotos/retrato.jpg" alt="Retrato de Mayara Queiroz, sorrindo, de jaleco branco" width="853" height="1280" loading="lazy">
       </figure>
 
       <div class="about__text">
-        <p class="lead"><span class="trocar">[TROCAR: parágrafo de apresentação — quem é, há quanto tempo atua e por que escolheu a área bucomaxilofacial.]</span></p>
-        <p><span class="trocar">[TROCAR: segundo parágrafo — como é o jeito de atender e com quais profissionais trabalha em conjunto.]</span></p>
+        <p class="lead">Sou Mayara Queiroz, fisioterapeuta, formada pelo Centro Universitário UniOpet, com pós-graduação em Traumato-Ortopedia e Esportiva e em Bucomaxilofacial e Reabilitação Vestibular.</p>
+        <p>Escolhi a área bucomaxilofacial pelo interesse em compreender e tratar as disfunções que envolvem a articulação temporomandibular (ATM), os músculos da face e suas relações com a funcionalidade e a qualidade de vida dos pacientes. Acredito na importância de uma fisioterapia fundamentada em conhecimento científico, atualização constante e cuidado individualizado.</p>
+        <p>Meu atendimento é pautado na escuta, na avaliação criteriosa e na elaboração de condutas personalizadas, respeitando as necessidades e particularidades de cada paciente. Valorizo o trabalho interdisciplinar e a integração com profissionais de diferentes áreas da saúde, entendendo que a troca de conhecimentos é fundamental para oferecer um cuidado completo, humanizado e baseado em evidências científicas.</p>
 
         <dl class="facts">
-          <div><dt>Registro</dt><dd><span class="trocar">[TROCAR: CREFITO-0 / 000000-F]</span></dd></div>
-          <div><dt>Formação</dt><dd><span class="trocar">[TROCAR: graduação, instituição, ano]</span></dd></div>
-          <div><dt>Especialização</dt><dd><span class="trocar">[TROCAR: cursos e pós-graduações na área]</span></dd></div>
-          <div><dt>Atende em</dt><dd><span class="trocar">[TROCAR: cidade / bairro / clínica]</span></dd></div>
+          <div><dt>Registro</dt><dd>CREFITO-8 431022-F</dd></div>
+          <div><dt>Formação</dt><dd>Graduação em Fisioterapia — Centro Universitário UniOpet, 2024</dd></div>
+          <div><dt>Especialização</dt><dd>
+            <ul class="facts__list">
+              <li>Pós-graduação em Traumato-Ortopedia e Esportiva — Faculdade Inspirar, 2026</li>
+              <li>Pós-graduação em Bucomaxilofacial e Reabilitação Vestibular — Instituto Beta SP, 2026</li>
+              <li>Aperfeiçoamento em Fisioterapia Bucomaxilofacial — Instituto Beta SP, 2024</li>
+              <li>Laserterapia nas Afecções Bucomaxilofaciais — Instituto Beta SP, 2024</li>
+              <li>Anatomia Palpatória e Técnicas de Liberação Miofascial — INAESP, 2023</li>
+            </ul>
+          </dd></div>
+          <div><dt>Atende em</dt><dd>Curitiba – PR</dd></div>
         </dl>
       </div>
     </div>
   </section>
 
   <!-- ============ 04 DEPOIMENTOS ============ -->
-  <section class="section section--cream" id="depoimentos" data-index="05">
+  <!-- Seção oculta até haver depoimentos reais. Para reativar: remova o atributo "hidden",
+       recoloque o link no menu e renumere os data-index e o contador. -->
+  <section class="section section--cream" id="depoimentos" hidden>
     <div class="section__head reveal">
       <h2 class="section__title display">Quem<br>já passou</h2>
       <p class="lead">Relatos de pacientes sobre o tratamento.</p>
@@ -727,73 +730,66 @@
   </section>
 
   <!-- ============ 05 DÚVIDAS ============ -->
-  <section class="section" id="duvidas" data-index="06">
+  <section class="section" id="duvidas" data-index="05">
     <div class="section__head reveal">
       <h2 class="section__title display">Dúvidas</h2>
       <p class="lead">O que mais perguntam antes da primeira consulta.</p>
     </div>
-
-    <!-- [TROCAR] Respostas sugeridas: revisar com a profissional -->
     <div class="faq reveal">
       <details>
         <summary>Preciso de encaminhamento do dentista ou do médico?</summary>
-        <p><span class="trocar">[TROCAR: resposta — ex.: não é obrigatório, mas se você já tem exames ou indicação, traga na avaliação.]</span></p>
+        <p>Não necessariamente. Você pode procurar diretamente a fisioterapia. Porém, quando necessário, trabalhamos em conjunto com dentistas, médicos e outros profissionais da saúde para garantir um acompanhamento integrado.</p>
       </details>
       <details>
         <summary>Quantas sessões costumam ser necessárias?</summary>
-        <p><span class="trocar">[TROCAR: resposta — depende do caso; a estimativa é dada após a avaliação.]</span></p>
+        <p>A quantidade de sessões varia de acordo com cada caso, considerando o diagnóstico, a intensidade dos sintomas, as limitações funcionais e a resposta ao tratamento. Uma estimativa mais precisa é apresentada após a avaliação fisioterapêutica.</p>
       </details>
       <details>
         <summary>O tratamento dói?</summary>
-        <p><span class="trocar">[TROCAR: resposta sobre conforto durante as técnicas.]</span></p>
+        <p>A fisioterapia bucomaxilofacial é realizada de forma individualizada, respeitando os limites e a tolerância de cada paciente. Algumas técnicas podem gerar sensibilidade ou um leve desconforto, mas o objetivo é proporcionar um tratamento seguro e confortável.</p>
       </details>
       <details>
         <summary>Atende por convênio?</summary>
-        <p><span class="trocar">[TROCAR: convênios aceitos, reembolso ou atendimento particular.]</span></p>
+        <p>Os atendimentos são realizados exclusivamente de forma particular, permitindo um acompanhamento individualizado e um planejamento terapêutico de acordo com as necessidades de cada paciente.</p>
       </details>
       <details>
-        <summary>Quando começar depois de uma cirurgia ortognática?</summary>
-        <p><span class="trocar">[TROCAR: resposta — conforme liberação do cirurgião.]</span></p>
+        <summary>Quando começar a fisioterapia depois de uma cirurgia ortognática?</summary>
+        <p>O início da fisioterapia deve ser definido em conjunto com o cirurgião responsável, respeitando a fase de recuperação e as condições clínicas de cada paciente. Quando autorizada, a reabilitação pode contribuir para o controle do edema, recuperação da mobilidade, melhora da função e retorno gradual às atividades.</p>
       </details>
     </div>
   </section>
 
   <!-- ============ 06 CONTATO ============ -->
-  <section class="section contact" id="contato" data-index="07">
+  <section class="section contact" id="contato" data-index="06">
     <div class="section__head reveal">
       <h2 class="section__title display">Vamos<br><em>conversar?</em></h2>
       <p class="lead">Conte o que você está sentindo e agende sua avaliação.</p>
     </div>
-
-    <!-- [TROCAR] Coloque o número com DDI e DDD no link: https://wa.me/55DDDNUMERO -->
-    <a class="btn reveal" href="https://wa.me/5500000000000" target="_blank" rel="noopener">Agendar pelo WhatsApp <span class="arrow" aria-hidden="true">→</span></a>
+    <a class="btn reveal" href="https://wa.me/554199855551" target="_blank" rel="noopener">Agendar pelo WhatsApp <span class="arrow" aria-hidden="true">→</span></a>
 
     <div class="contact__grid reveal">
       <div>
         <h3>Contato</h3>
-        <p><span class="trocar">[TROCAR: (00) 00000-0000]</span><br><span class="trocar">[TROCAR: e-mail]</span></p>
+        <p><a href="tel:+554199855551">(41) 9985-5551</a><br>Telefone e WhatsApp</p>
       </div>
       <div>
-        <h3>Endereço</h3>
-        <p><span class="trocar">[TROCAR: rua, número, sala — bairro, cidade/UF]</span></p>
+        <h3>Onde</h3>
+        <p>Curitiba – PR<br>Endereço informado no agendamento</p>
       </div>
       <div>
-        <h3>Horários</h3>
-        <p><span class="trocar">[TROCAR: dias e horários de atendimento]</span></p>
+        <h3>Atendimento</h3>
+        <p>Particular, com hora marcada</p>
       </div>
     </div>
 
     <footer class="footer">
-      <span>© <span id="ano">2026</span> Mayara Queiroz · Fisioterapeuta · <span class="trocar">[TROCAR: CREFITO]</span></span>
-      <span><span class="trocar">[TROCAR: Instagram]</span></span>
+      <span>© <span id="ano">2026</span> Mayara Queiroz · Fisioterapeuta · CREFITO-8 431022-F</span>
       <span>Feito por Gustavo Santos</span>
     </footer>
   </section>
 
 </main>
-
-<!-- [TROCAR] Mesmo número do botão da seção de contato -->
-<a class="zap" href="https://wa.me/5500000000000" target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp">
+<a class="zap" href="https://wa.me/554199855551" target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z"/></svg>
   WhatsApp
 </a>
